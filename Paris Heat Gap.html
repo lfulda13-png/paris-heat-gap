@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing the Housing Gap · Paris Heat</title>
+<!--
+  Policy Process presentation, built on the GPPN deck engine. 6 slides, about 5 minutes.
+  Self-contained: only needs the assets/ folder next to this file (Hertie logo).
+  HOW TO EDIT
+  · Slides are the <section class="slide"> blocks. data-steps="2" = two extra clicks on that slide.
+    data-s="0" shows on step 0 only, data-s="1" on step 1 … ; data-k="1" marks the road stage that opens on step 1.
+  · <aside class="notes"> = speaker notes (press N). data-time = planned seconds.
+  · data-cam / data-map / data-dim = map camera, map mode, map brightness (poses in the script at the bottom).
+    data-house / data-house1 … = state of the building (off · big · side, plus gap · f1 · f2 · f3).
+  KEYS  → / Space next · ← back · N notes · T timer (red after 5:00, change data-limit on <body>) · F full screen · R replay slide
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#090b16;--bg2:#1b1830;--heat:#ff6a3d;--amber:#ffb547;--cool:#5fd4ff;--green:#4fbf86;
+ --red:#b9011f;--red-t:#ee2f4a;--red-s:#ff7082;--grey-t:#b8b0a8;
+ --text:#f6f4f1;--soft:#e9e5e0;--line:rgba(200,190,180,.2);--card:rgba(17,18,36,.88);
+ --font:'Manrope','Segoe UI',system-ui,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,var(--bg2),var(--bg) 62%);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+#map{position:fixed;inset:0;width:100vw;height:100vh;opacity:.5;transition:opacity 1.1s ease}
+#stage{position:fixed;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;z-index:2}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s .38s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .55s ease}
+.notes{display:none}
+.scr{position:absolute;inset:-500px;pointer-events:none}
+.scr.l{background:linear-gradient(90deg,rgba(9,11,22,.95) 0,rgba(9,11,22,.95) 1060px,rgba(9,11,22,.55) 1260px,rgba(9,11,22,0) 1440px)}
+.scr.f{background:rgba(9,11,22,.62)}
+.pad{position:absolute;inset:0;padding:78px 110px 90px}
+.rv{opacity:0}
+.play .rv{animation:rv .75s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0)*95ms + 80ms)}
+@keyframes rv{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+/* step-controlled blocks: data-s="0" visible on step 0, "1" on step 1, "1+" from step 1 on */
+.slide [data-s]{opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.slide [data-s].on{opacity:1;transform:none;transition-delay:.25s}
+.st{opacity:0}
+[data-s].on .st{animation:rv .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*110ms + 380ms)}
+
+h1,h2,h3,h4,p,figure{margin:0}
+.eyebrow{font-size:19px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-t);margin-bottom:18px}
+.eyebrow.red{color:var(--red-s)}.eyebrow.amber{color:var(--amber)}.eyebrow.cool{color:var(--cool)}
+.eyebrow.bar{display:flex;align-items:center;gap:14px}
+.eyebrow.bar::before{content:"";width:44px;height:6px;background:var(--red);flex:none}
+.eyebrow.cool.bar::before{background:var(--cool)}
+.h2{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1.04;letter-spacing:-.02em;margin-bottom:22px}
+.h2 i{font-weight:500}
+.lead{font-size:27px;line-height:1.38;color:var(--soft);font-weight:500}
+.lead b{color:#fff;font-weight:800}
+.grad,.gcool{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:220% 100%;animation:shine 5s ease-in-out infinite alternate;padding-right:.06em}
+.grad{background-image:linear-gradient(100deg,var(--red-t),var(--heat) 30%,var(--amber) 60%,#fff);filter:drop-shadow(0 0 22px rgba(255,106,61,.35))}
+.gcool{background-image:linear-gradient(100deg,#fff,var(--cool) 50%,#8ff0c6);filter:drop-shadow(0 0 20px rgba(95,212,255,.35))}
+@keyframes shine{from{background-position:0 0}to{background-position:100% 0}}
+.src{position:absolute;left:110px;bottom:30px;font-size:13px;font-weight:500;color:rgba(184,176,168,.75);max-width:1380px}
+.logoplate{position:absolute;right:110px;top:40px;background:#fff;border-radius:10px;padding:11px 18px 10px}
+.logoplate img{display:block;height:38px}
+
+/* ---------- 1 opener ---------- */
+.opener{position:absolute;left:110px;top:0;bottom:0;width:860px;display:flex;flex-direction:column;justify-content:center}
+.kick{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.ttl{font-family:var(--serif);font-weight:600;font-size:132px;line-height:.95;letter-spacing:-.035em;margin:30px 0 22px}
+.ttl i{font-weight:500}
+.tsub{font-family:var(--serif);font-size:46px;font-weight:500;font-style:italic;color:var(--soft);letter-spacing:-.01em}
+.trule{height:6px;width:0;margin:42px 0 26px;border-radius:3px;background:linear-gradient(90deg,var(--cool),#fff 45%,var(--amber) 70%,var(--red-t))}
+.play .trule{animation:grow 1.4s cubic-bezier(.6,0,.2,1) 1.1s forwards}
+@keyframes grow{to{width:520px}}
+.tmeta{display:flex;gap:0;font-size:22px;font-weight:700;color:var(--grey-t)}
+.tmeta span+span::before{content:"·";margin:0 14px;color:var(--red-s)}
+
+/* ---------- 2 problem / existing ---------- */
+.sw{position:absolute;left:110px;top:78px;width:620px}
+.rank{display:flex;align-items:center;gap:26px;margin:4px 0 26px}
+.rank b{font-size:150px;line-height:.85;font-weight:800;letter-spacing:-.07em;color:var(--red-t);text-shadow:0 0 50px rgba(238,47,74,.45)}
+.rank span{font-size:25px;line-height:1.3;font-weight:600;color:var(--soft)}
+.rank i,.stat i{display:block;font-style:normal;font-size:15px;color:var(--grey-t);font-weight:500;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}
+.stat b{display:block;font-size:66px;line-height:1;font-weight:800;letter-spacing:-.045em;color:var(--amber);font-variant-numeric:tabular-nums}
+.stat>span{display:block;font-size:20px;line-height:1.32;color:var(--soft);font-weight:600;margin-top:10px}
+.why{margin-top:30px;border-left:8px solid var(--red);padding:2px 0 2px 20px;font-size:23px;line-height:1.36;font-weight:500;color:var(--soft)}
+.why b{color:#fff;font-weight:800}
+.have{list-style:none;margin:6px 0 0;padding:0}
+.have li{display:grid;grid-template-columns:22px 1fr;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.have li::before{content:"";width:16px;height:16px;border-radius:50%;margin-top:9px;background:var(--cool);box-shadow:0 0 16px var(--cool)}
+.have b{display:block;font-size:30px;letter-spacing:-.01em}
+.have span{display:block;font-size:20px;color:var(--grey-t);font-weight:600;margin-top:2px}
+.but{margin-top:26px;font-size:26px;line-height:1.35;font-weight:500;color:var(--soft);border-left:8px solid var(--red);padding:2px 0 2px 20px}
+.but b{color:#fff;font-weight:800}
+
+/* ---------- 3 the gap ---------- */
+.gpanel{position:absolute;left:760px;top:84px;width:740px}
+.g0,.nato{position:absolute;left:0;top:216px;width:740px}
+.g0{top:290px}
+.big137{display:flex;flex-direction:column;gap:10px}
+.big137 b{font-size:190px;line-height:1;font-weight:800;letter-spacing:-.065em;color:var(--red-t);font-variant-numeric:tabular-nums;text-shadow:0 0 50px rgba(238,47,74,.4)}
+.big137>span{font-size:32px;font-weight:700;color:var(--soft);padding-left:10px;line-height:1.25}
+.big137 i{display:block;font-style:normal;font-size:15px;color:var(--grey-t);font-weight:500;margin-top:4px}
+.g0 .lead{margin:22px 0 30px}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cover div{border-radius:16px;padding:16px 22px;font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-t)}
+.cover b{display:block;font-size:28px;letter-spacing:-.01em;text-transform:none;margin-top:4px}
+.cover .ok{border:2px solid var(--cool)}.cover .ok b{color:var(--cool)}
+.cover .no{border:2px solid var(--red-t);background:rgba(238,47,74,.1)}.cover .no b{color:var(--red-s)}
+.nato{display:grid;grid-template-rows:repeat(4,110px)}
+.nr{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:start;padding-top:10px;border-top:1px solid var(--line)}
+.nr>i{width:54px;height:54px;border-radius:12px;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:26px;color:#fff}
+.nr small{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s)}
+.nr b{display:block;font-size:30px;line-height:1.2;margin:2px 0 3px}
+.nr span{display:block;font-size:18.5px;line-height:1.3;color:var(--grey-t);font-weight:600}
+.leads{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.leads path{fill:none;stroke:var(--red-t);stroke-width:2.5;stroke-dasharray:6 6}
+.leads circle{fill:var(--red-t);stroke:#fff;stroke-width:2.5}
+.gaptag{position:absolute;left:157px;top:156px;background:var(--red);color:#fff;font:800 16px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;padding:9px 13px}
+
+/* ---------- 4 stakeholders / options ---------- */
+.pig{position:absolute;left:150px;top:250px;width:790px;height:540px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.pig .ax{position:absolute;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-t)}
+.pig .ax.y{left:-44px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap}
+.pig .ax.x{left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap}
+.pig .ax::after{content:" →";color:var(--amber)}
+.q{border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.q h4{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.q h4 small{color:var(--grey-t);font-weight:600;letter-spacing:.06em;text-transform:none;font-size:15px;margin-left:6px}
+.q.sub{border-color:rgba(238,47,74,.6);background:rgba(60,14,28,.82)}
+.q.ply{border-color:rgba(255,181,71,.7)}
+.ch{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;line-height:1.2}
+.ch i{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.ch i.p{background:var(--green);color:#06210f}.ch i.m{background:var(--red-t);color:#fff}.ch i.n{background:rgba(184,176,168,.3);color:#fff}
+.ch em{font-style:normal;color:var(--grey-t);font-weight:600}
+.voice{position:absolute;left:150px;top:250px;width:790px;height:270px;pointer-events:none}
+.voice path{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:9 8;stroke-dashoffset:0;opacity:0}
+.play .voice path{animation:fade .5s 2.4s forwards,flow 1.2s linear infinite}
+.voice polygon{fill:var(--amber);opacity:0}.play .voice polygon{animation:fade .5s 2.6s forwards}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.right4{position:absolute;left:1000px;top:250px;width:500px}
+.imb,.opts{position:absolute;left:0;top:0;width:500px}
+.right4 h3{font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.imb .big{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-.02em;margin-bottom:22px}
+.imb .big b{color:var(--red-s)}
+.imb p{font-size:22px;line-height:1.4;font-weight:500;color:var(--soft)}
+.mix{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.mix small{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-t);margin-bottom:12px}
+.mix div{display:flex;flex-wrap:wrap;gap:10px}
+.mix span{border:2px solid var(--amber);color:var(--amber);border-radius:10px;padding:8px 14px;font-size:19px;font-weight:800}
+.opt{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.opt>i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:800}
+.opt.no>i{border:2.5px solid var(--red-t);color:var(--red-t)}
+.opt.yes>i{background:var(--cool);color:#06202b;box-shadow:0 0 22px rgba(95,212,255,.5)}
+.opt b{display:block;font-size:25px;line-height:1.2;margin-bottom:5px}
+.opt.no b{text-decoration:line-through;text-decoration-color:rgba(238,47,74,.8);text-decoration-thickness:3px}
+.opt span{display:block;font-size:18.5px;line-height:1.36;color:var(--grey-t);font-weight:600}
+.opt.yes{border:2px solid var(--cool);border-radius:16px;padding:16px 18px;margin-top:6px;background:rgba(95,212,255,.07)}
+.opt.yes span{color:var(--soft)}
+
+/* ---------- 5 road ---------- */
+.road{position:absolute;left:110px;top:236px;width:1040px;height:570px;display:flex;gap:16px}
+.stg{flex:1 1 0;min-width:0;position:relative;overflow:hidden;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--c);padding:22px 24px;transition:flex-grow .9s cubic-bezier(.7,0,.2,1),opacity .5s ease,border-color .5s,background .5s}
+.stg small{display:block;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c);white-space:nowrap}
+.stg>b{display:block;font-family:var(--serif);font-weight:600;font-size:46px;letter-spacing:-.015em;margin:4px 0 0;white-space:nowrap}
+.stg .one{position:absolute;left:24px;top:136px;width:285px;font-size:24px;line-height:1.36;color:var(--soft);font-weight:500;transition:opacity .35s}
+.stg .more{position:absolute;left:24px;top:128px;width:560px;opacity:0;transition:opacity .35s}
+.stg .more ul{margin:0;padding:0}
+.stg .more li{font-size:28px;line-height:1.25;font-weight:600;padding:12px 0 12px 32px;position:relative;list-style:none;color:var(--soft)}
+.stg .more li b{color:#fff;font-weight:800}
+.stg .more li::before{content:"";position:absolute;left:0;top:23px;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.stg .more li em{display:block;font-style:normal;font-size:18px;color:var(--grey-t);font-weight:600;margin-top:3px}
+.stg .trade{margin-top:16px;font-size:20px;font-weight:700;color:var(--amber);border:1.5px dashed rgba(255,181,71,.7);border-radius:10px;padding:9px 12px}
+.stg .by{position:absolute;left:24px;bottom:22px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.stg .by span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-t);margin-right:4px}
+.stg .by i{font-style:normal;font-size:15px;font-weight:800;border:1.5px solid var(--c);color:var(--c);border-radius:8px;padding:5px 9px}
+.stg.act{flex-grow:3.4;border-color:var(--c);background:rgba(28,26,52,.96)}
+.stg.act .more{opacity:1;transition-delay:.55s}
+.slide:not([data-at="0"]) .stg .one{opacity:0}
+.slide:not([data-at="0"]) .stg:not(.act){opacity:.55}
+.slide:not([data-at="0"]) .stg:not(.act) .by span{display:none}
+
+/* ---------- 6 context ---------- */
+.streams{position:absolute;left:110px;top:250px;width:905px;display:grid;gap:8px}
+.sr{height:88px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;border-radius:14px;background:var(--card);border:1.5px solid var(--line);padding:0 22px 0 0;overflow:hidden}
+.sr .sl{height:100%;display:grid;place-items:center;background:var(--c);color:#14101e;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sr p{font-size:32px;line-height:1.2;font-weight:500;color:var(--soft)}
+.sr p b{color:#fff;font-weight:800}
+.flow{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.flow path{fill:none;stroke-width:4;stroke-dasharray:10 9;animation:flow 1.1s linear infinite}
+.win{position:absolute;left:1155px;top:273px;width:230px;height:230px;border-radius:50%;border:3px solid var(--amber);background:radial-gradient(circle,rgba(255,181,71,.22),rgba(9,11,22,.85) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 60px rgba(255,181,71,.35)}
+.win b{font-family:var(--serif);font-size:34px;line-height:1.02;font-weight:600;letter-spacing:-.01em}
+.win span{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-top:8px}
+.hdv{position:absolute;left:1155px;width:230px;top:516px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--grey-t)}
+.risks{position:absolute;left:110px;right:110px;top:640px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rk{border-radius:14px;border:2px solid var(--red-t);background:rgba(60,14,28,.88);padding:18px 22px;text-align:center;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.rk h4{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);margin-bottom:8px}
+.rk p{font-size:19.5px;line-height:1.34;font-weight:600;color:var(--soft)}
+.rk p b{color:#fff}
+.rk .ans{margin-top:10px;font-size:18px;color:var(--cool);font-weight:700}
+.closer{position:absolute;left:110px;right:110px;bottom:26px;text-align:center;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.01em}
+.closer b{font-weight:600;color:var(--amber)}
+
+/* ---------- the building (persists across slides 3 and 5) ---------- */
+#house{position:absolute;left:0;top:0;width:560px;height:720px;transform-origin:260px 150px;transform:translate(97px,142px) scale(.03);opacity:0;pointer-events:none;z-index:3;
+ transition:transform 1.1s cubic-bezier(.7,0,.3,1),opacity .45s ease}
+#house svg{display:block;width:560px;height:720px;overflow:visible}
+#house.big{transform:translate(97px,142px) scale(.95);opacity:1;transition:transform 1.7s cubic-bezier(.5,0,.2,1) .3s,opacity .6s ease .55s}
+#house.side{transform:translate(1070px,150px) scale(.6);opacity:1;transition:transform 1.3s cubic-bezier(.6,0,.2,1) .2s,opacity .6s ease .4s}
+#house .sun{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#house .waves path{animation:rise 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-18px)}}
+#house .waves,#house .hotin,#house .hglow,#house .ins,#house .coolin,#house .cglow,#house .reflex,#house .gapbox{transition:opacity 1s ease}
+#house .hotin{opacity:.6}
+#house .dwin{fill:#ff6a3d;transition:fill 1s ease}
+#house .tlev{transform-box:fill-box;transform-origin:50% 100%;fill:var(--red-t);transition:transform 1.2s ease,fill 1.2s ease}
+#house .tbulb{fill:var(--red-t);transition:fill 1.2s ease}
+#house .shut{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.2,.4,1);transition-delay:calc(var(--i)*90ms)}
+#house .ins,#house .coolin,#house .cglow,#house .reflex,#house .gapbox{opacity:0}
+#house .stamp{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(1.7) rotate(-14deg);transition:opacity .4s ease .5s,transform .6s cubic-bezier(.3,1.5,.4,1) .5s}
+#house.gap .gapbox{opacity:1}
+#house.gap .hotin{animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45}to{opacity:.85}}
+#house.f1:not(.f2) .reflex{opacity:1}
+#house.f2 .shut{transform:none}
+#house.f2 .ins{opacity:.9}
+#house.f2 .hotin{opacity:.22}
+#house.f2 .waves{opacity:.25}
+#house.f2 .dwin{fill:#ffb547}
+#house.f2 .tlev{transform:scaleY(.62);fill:var(--amber)}#house.f2 .tbulb{fill:var(--amber)}
+#house.f3 .hotin,#house.f3 .waves,#house.f3 .hglow{opacity:0}
+#house.f3 .coolin{opacity:.55}#house.f3 .cglow{opacity:1}
+#house.f3 .dwin{fill:#5fd4ff}
+#house.f3 .tlev{transform:scaleY(.32);fill:var(--cool)}#house.f3 .tbulb{fill:var(--cool)}
+#house.f3 .stamp{opacity:1;transform:none}
+
+/* chrome */
+#nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:999px;background:rgba(9,11,22,.8);border:1px solid var(--line);opacity:0;transition:opacity .4s;z-index:10}
+body.nav-on #nav,#nav:hover{opacity:1}
+#dots{display:flex;gap:6px}
+#dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(184,176,168,.45);cursor:pointer}
+#dots button.on{background:var(--amber);transform:scale(1.35)}
+#nav .t{font:700 11.5px var(--font);color:var(--grey-t);letter-spacing:.1em;background:none;border:0;cursor:pointer;padding:3px 4px}
+#nav .t:hover{color:#fff}
+#timer{position:fixed;right:18px;top:14px;font:800 20px var(--font);font-variant-numeric:tabular-nums;color:var(--amber);background:rgba(9,11,22,.8);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:none;z-index:10}
+#timer.over{color:#fff;background:var(--red)}
+#bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--cool),var(--amber),var(--red-t));width:0;transition:width .5s ease;z-index:10}
+#notes{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);width:min(980px,92vw);max-height:44vh;overflow:auto;background:rgba(9,11,22,.96);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:14px 20px 16px;font:500 17px/1.5 var(--font);color:var(--soft);display:none;z-index:11}
+body.notes-on #notes{display:block}
+#notes>b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+#notes p{margin:0 0 8px}
+#notes em{color:var(--grey-t)}
+</style>
+</head>
+<body data-limit="300">
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="stage">
+
+<!-- 1 · Opener -->
+<section class="slide" data-name="Opener" data-time="20" data-cam="open" data-map="open" data-dim=".6">
+ <div class="scr l"></div>
+ <div class="logoplate rv"><img src="assets/hertie-school-logo.png" alt="Hertie School"></div>
+ <div class="opener">
+  <div class="kick rv" data-d="2">Policy memo · to the Mayor of Paris</div>
+  <h1 class="ttl rv">Closing the<br><i class="grad">Housing Gap</i></h1>
+  <p class="tsub rv">in Paris’ heat crisis</p>
+  <div class="trule"></div>
+  <div class="tmeta rv" data-d="9"><span>Policy Process</span><span>Hertie School</span><span>November 2026</span></div>
+ </div>
+ <aside class="notes"><p>Our memo to the Mayor of Paris: closing the housing gap in Paris’ heat crisis.</p>
+<p>In one sentence: Paris protects people in public space and in emergencies, but its heat policy barely reaches inside homes. We propose a sequenced mix to close that gap.</p></aside>
+</section>
+
+<!-- 2 · Problem, then what already exists -->
+<section class="slide" data-name="Problem" data-time="55" data-cam="paris" data-map="heat" data-map1="cool" data-dim="1" data-steps="1">
+ <div class="scr l" style="background:linear-gradient(90deg,rgba(9,11,22,.95) 0,rgba(9,11,22,.95) 1180px,rgba(9,11,22,0) 1420px)"></div>
+ <div class="sw" data-s="0">
+  <div class="eyebrow red bar st">The problem</div>
+  <h2 class="h2 st" style="font-size:58px">Europe’s highest<br>heat‑death risk</h2>
+  <div class="rank st"><b>#1</b><span>of 854 European cities for heat mortality risk<i>Masselot et al., 2023</i></span></div>
+  <div class="stats st">
+   <div class="stat"><b>+<span data-count="58" data-delay="1400">0</span>%</b><span>excess deaths in 2026 vs. the 2023–25 average</span><i>Apur, 2026</i></div>
+   <div class="stat"><b><span data-count="3.1" data-dec="1" data-delay="1600">0</span> m²</b><span>green space per Parisian.<br>WHO benchmark: 10 m²</span><i>Ville de Paris, 2021</i></div>
+  </div>
+ </div>
+ <div class="sw" data-s="1">
+  <div class="eyebrow cool bar st">What Paris already does</div>
+  <h2 class="h2 st" style="font-size:58px">A broad mix,<br><span class="gcool">in public space</span></h2>
+  <ul class="have">
+   <li class="st"><div><b>“Paris à 50°C”</b><span>85 recommendations, many in the 2024–30 climate plan</span></div></li>
+   <li class="st"><div><b>1,400 cool spots</b></div></li>
+   <li class="st"><div><b>Misting fountains · cours Oasis</b></div></li>
+   <li class="st"><div><b>REFLEX alerts</b><span>check-in calls during heatwaves</span></div></li>
+  </ul>
+ </div>
+ <div class="src" data-s="0">Masselot et al. (2023) · Apur (2026) · Institut Paris Région in Futura (2023) · Ville de Paris (2021) · L’info durable (2023). Green space excludes the Bois de Boulogne and Bois de Vincennes.</div>
+ <div class="src" data-s="1">Reporterre (2023) · Ville de Paris (2024, 2025, 2026a) · L’info durable (2023) · Apur (2026). Map: cool spots placed for illustration.</div>
+ <aside class="notes"><p><em>Overview.</em> Paris has the highest heat mortality risk of 854 European cities. In 2026, excess deaths were 58% above the 2023–25 average. Why? Sealed soil turns the city into a heat island, and the zinc roofs from Haussmann’s renovation absorb heat. And without the two Bois, each Parisian has 3.1 square metres of green space. The WHO benchmark is 10.</p>
+<p><em>Click 1.</em> Paris is not inactive. “Paris à 50°C” made 85 recommendations, many now in the 2024–2030 climate plan: 1,400 cool spots, misting fountains, greened schoolyards, and the REFLEX alert system. These help reduce excess deaths. But they all work in public space or during emergencies. They stop at the front door.</p>
+<p><em>Backup: the map is a stylised heat illustration, not measured temperatures; the cool-spot dots are placed for illustration.</em></p></aside>
+</section>
+
+<!-- 3 · Zoom into a building: the gap -->
+<section class="slide" data-name="The gap" data-time="45" data-cam="house" data-map="house" data-dim="1" data-steps="1" data-house="big" data-house1="big gap">
+ <div class="gpanel">
+  <div class="eyebrow red bar rv" data-d="12">Zoom in · a Haussmann building</div>
+  <h2 class="h2 rv">The main problem is flats under <i class="grad">zinc roofs</i></h2>
+  <div class="g0" data-s="0">
+   <div class="big137 st"><b>+<span data-count="137" data-delay="2300">0</span>%</b><span>deaths at home in 2026<i>Apur, 2026</i></span></div>
+  </div>
+  <div class="nato" data-s="1">
+   <div class="nr st"><i>N</i><div><small>Nodality</small><b>DPE summer comfort indicator</b></div></div>
+   <div class="nr st"><i>A</i><div><small>Authority</small><b>Decent-housing criteria</b></div></div>
+   <div class="nr st"><i>T</i><div><small>Treasure</small><b>MaPrimeRénov’ · Éco-Rénovons Paris+</b></div></div>
+   <div class="nr st"><i>O</i><div><small>Organisation</small><b>REFLEX register</b></div></div>
+  </div>
+ </div>
+ <svg class="leads" data-s="1" viewBox="0 0 1600 900">
+  <path d="M748 334L471 229"/><circle cx="471" cy="229" r="7"/>
+  <path d="M748 444L564 273"/><circle cx="564" cy="273" r="7"/>
+  <path d="M748 554L509 377"/><circle cx="509" cy="377" r="7"/>
+  <path d="M748 664L382 772"/><circle cx="382" cy="772" r="7"/>
+ </svg>
+ <div class="gaptag" data-s="1">Regulatory gap</div>
+ <div class="src" data-s="0">Apur (2026) · Pretto (2026) · Euronews (2023)</div>
+ <div class="src" data-s="1" style="left:760px">NATO typology: Hood &amp; Margetts (2007) · Selectra (2026) · Maire-info (2026a) · Ville de Paris (2026a, 2026b)</div>
+ <aside class="notes"><p><em>Overview.</em> So let’s zoom into one building. The main problem is the flats under zinc roofs: top-floor flats and small studios heat up most, and deaths at home rose by 137% in 2026. Public space is covered; inside homes, instruments are weak or missing.</p>
+<p><em>Click 1.</em> Here is the gap, by NATO type. Nodality: the DPE summer comfort indicator is a three-level rating outside the energy label that few people notice. Authority: the decent-housing criteria (Décret 2002-120) have no summer temperature threshold, so the rating has no legal consequence. Treasure: MaPrimeRénov’ funds shutters only within deep renovations and, since September 2026, no longer funds roof insulation alone; Éco-Rénovons Paris+ requires a 15% energy gain. Organisation: REFLEX is voluntary and limited to people over 60 or with disabilities.</p></aside>
+</section>
+
+<!-- 4 · Stakeholders and option review -->
+<section class="slide" data-name="Stakeholders" data-time="50" data-cam="center" data-map="calm" data-dim=".2">
+ <div class="scr f"></div>
+ <div class="pad">
+  <div class="eyebrow amber bar rv">Stakeholders</div>
+  <h2 class="h2 rv">The decision makers are <i class="grad">not</i> those most at risk</h2>
+ </div>
+ <div class="pig rv" data-d="3">
+  <span class="ax y">Interest</span><span class="ax x">Power</span>
+  <div class="q sub"><h4>Subjects<small>high interest · low power</small></h4>
+   <div class="ch"><i class="p">+</i>Heat-exposed residents</div>
+   <div class="ch"><i class="p">+</i>Tenant &amp; housing NGOs</div></div>
+  <div class="q ply"><h4>Players<small>high interest · high power</small></h4>
+   <div class="ch"><i class="p">+</i>Mayor &amp; Council of Paris</div>
+   <div class="ch"><i class="m">−</i>Property owners</div></div>
+  <div class="q"><h4>Crowd<small>low interest · low power</small></h4>
+   <div class="ch"><i class="n">·</i>General public (taxpayers)</div></div>
+  <div class="q"><h4>Context setters<small>low interest · high power</small></h4>
+   <div class="ch"><i class="n">·</i>National government</div>
+   <div class="ch"><i class="n">·</i>Heritage architects (ABF)</div></div>
+ </div>
+ <svg class="voice" viewBox="0 0 790 270"><path d="M300 34Q395 -6 470 34"/><polygon points="470,34 456,22 452,40"/></svg>
+ <div class="right4">
+  <div class="imb" data-s="0">
+   <h3 class="st">The central challenge</h3>
+   <p class="big st">Those most exposed have the <b>least power</b>.</p>
+  </div>
+ </div>
+ <div class="src" data-s="0">Power–interest grid: own illustration based on Hassel &amp; Wegrich (2022)</div>
+ <aside class="notes"><p><em>Overview.</em> Who can close this gap? The players, with power and interest: the Mayor and Council, backed by the city departments and the Paris Climate Agency. Property owners also have power, but their interest runs against stricter standards. The context setters: the national government sets housing standards, and heritage architects can restrict changes. And the subjects, heat-exposed residents, have the biggest interest but the least power. NGOs, tenant groups and social services must carry their voice. So we need treasure, regulation and outreach together.</p>
+<p><em>Q&amp;A backup, options we rejected: we reviewed two quick fixes and rejected them. Subsidising air conditioning brings fast relief, but releases waste heat into the street, raises night temperatures and raises bills for low-income tenants. An immediate ban on renting overheated flats would protect tenants quickly, but without a reliable indicator and funding, landlords may withdraw flats from an already tight market. That is why we choose a sequenced mix, with authority only at the end.</em></p></aside>
+</section>
+
+<!-- 5 · Recommendation -->
+<section class="slide" data-name="Recommendation" data-time="75" data-cam="center" data-map="calm" data-dim=".14" data-steps="3" data-house="side" data-house1="side f1" data-house2="side f1 f2" data-house3="side f1 f2 f3">
+ <div class="scr f"></div>
+ <div class="pad">
+  <div class="eyebrow amber bar rv">Policy recommendation</div>
+  <h2 class="h2 rv">Relief first, <i class="grad">rules last</i></h2>
+ </div>
+ <div class="road rv" data-d="3">
+  <div class="stg" data-k="1" style="--c:var(--cool)"><small>Short term</small><b>Relieve</b>
+   <p class="one">Protect residents during heatwaves.</p>
+   <div class="more"><ul>
+    <li><b>Expand REFLEX</b></li>
+    <li><b>Information campaign</b></li>
+    <li><b>Redesign the summer comfort indicator</b></li>
+   </ul></div>
+   <div class="by"><span>NATO</span><i>O</i><i>N</i></div></div>
+  <div class="stg" data-k="2" style="--c:var(--amber)"><small>Medium term</small><b>Retrofit</b>
+   <p class="one">Remove information, money and capacity barriers.</p>
+   <div class="more"><ul>
+    <li><b>Indicator in every housing listing</b></li>
+    <li><b>Grants for shading and roof insulation</b></li>
+    <li><b>Help for co-owners, faster heritage approvals</b></li>
+   </ul>
+   <div class="trade">Trade-offs: public money vs. protection · heritage vs. heat</div></div>
+   <div class="by"><span>NATO</span><i>N</i><i>T</i><i>O</i></div></div>
+  <div class="stg" data-k="3" style="--c:var(--red-s)"><small>Long term</small><b>Require</b>
+   <p class="one">An enforceable summer comfort standard.</p>
+   <div class="more"><ul>
+    <li><b>Minimum summer comfort standard</b></li>
+    <li><b>Part of the decent-housing criteria</b></li>
+    <li><b>Precedent: Tempe, Arizona</b></li>
+   </ul></div>
+   <div class="by"><span>NATO</span><i>A</i></div></div>
+ </div>
+ <div class="src">Stadt Wien (n.d.) · NYC CoolRoofs · City of Tempe (n.d.) · Décret n° 2002-120</div>
+ <aside class="notes"><p><em>Overview.</em> Our recommendation follows three steps: relieve, retrofit, require. Relief first, rules last.</p>
+<p><em>Click 1. Short term.</em> Protect residents now, building on what exists: expand REFLEX with home visits, cooling help and access to cooled spaces, and push information through local news, radio, metro screens and phone alerts. At the same time we lay the groundwork: redesign the summer comfort indicator to include building location, roof type and future climate.</p>
+<p><em>Click 2. Medium term.</em> Remove the barriers. Information: the improved indicator becomes mandatory in every listing. Money: standalone Éco-Rénovons Paris+ grants for shading, roof insulation and ventilation, most exposed flats first, as in Vienna. Capacity: advice for co-owner decisions and heritage-friendly design, like New York’s CoolRoofs, and faster approvals. The trade-offs: public money versus protection, and heritage versus heat.</p>
+<p><em>Click 3. Long term.</em> Only now, authority: a minimum summer comfort standard added to the decent-housing criteria, so the enforcement framework already exists. Tempe in Arizona shows this is not unprecedented.</p></aside>
+</section>
+
+<!-- 6 · Political and institutional context -->
+<section class="slide" data-name="Context" data-time="50" data-cam="hall" data-map="hall" data-dim=".45" data-steps="1">
+ <div class="scr f" style="background:rgba(9,11,22,.55)"></div>
+ <div class="pad">
+  <div class="eyebrow amber bar rv">Political &amp; institutional context</div>
+  <h2 class="h2 rv">The window is <i class="grad">open</i></h2>
+ </div>
+ <div class="streams">
+  <div class="sr rv" data-d="3"><span class="sl" style="--c:var(--heat)">Problem</span><p><b>June 2026 heatwave</b></p></div>
+  <div class="sr rv"><span class="sl" style="--c:var(--amber)">Politics</span><p><b>Mayor Emmanuel Grégoire</b></p></div>
+  <div class="sr rv"><span class="sl" style="--c:var(--cool)">Policy</span><p><b>Bill n° 1735</b></p></div>
+ </div>
+ <svg class="flow rv" data-d="7" viewBox="0 0 1600 900">
+  <path d="M1015 294C1095 294 1090 388 1158 388" style="stroke:var(--heat)"/>
+  <path d="M1015 390L1158 390" style="stroke:var(--amber)"/>
+  <path d="M1015 486C1095 486 1090 392 1158 392" style="stroke:var(--cool)"/>
+ </svg>
+ <div class="win rv" data-d="8"><b>Window of<br>opportunity</b><span>Kingdon, 1984</span></div>
+ <div class="hdv rv" data-d="9">HÔTEL DE VILLE</div>
+ <div class="risks" data-s="1+">
+  <div class="rk st">Limited competences</div>
+  <div class="rk st">Scarce money</div>
+  <div class="rk st">Co-ownership</div>
+ </div>
+ <div class="src">Kingdon (1984) · Maire-info (2026a, 2026b) · L’info durable (2026) · Assemblée nationale (2025) · L’Essentiel de l’Éco (2025) · Ville de Paris (2026b)</div>
+ <aside class="notes"><p><em>Overview.</em> Why now? In Kingdon’s terms, three streams meet. Problem: the June 2026 heatwave put deaths in overheated homes back on the national agenda. Politics: Mayor Emmanuel Grégoire, elected in March 2026, campaigned on a “plan volets” for social housing and on adapting zinc roofs. Policy: as an MP, he co-signed bill 1735, which would add a summer comfort rating to listings and make heritage opinions on shading non-binding. The window is open.</p>
+<p><em>Click 1.</em> But three constraints remain. Competences: decent-housing criteria and the DPE are national, so the city can only lobby for our long-term standard. Money: the MaPrimeRénov’ budget line fell from 2.67 to 1.92 billion euros, and city debt nears 10 billion. And co-ownership: 75% of Parisian homes are co-owned, so roof and façade works need a general-assembly vote. <em>If asked, our answers: start with what the city controls and push bill 1735; target the most exposed flats first; advise and support co-owner votes.</em></p></aside>
+</section>
+
+<div id="house" aria-hidden="true"></div>
+</div>
+<div id="bar"></div>
+<div id="timer">0:00</div>
+<div id="notes"></div>
+<div id="nav"><div id="dots"></div><span class="t" id="count"></span><button class="t" id="nbtn" title="Speaker notes (N)">NOTES</button><button class="t" id="tbtn" title="Timer (T)">TIMER</button><button class="t" id="fs" title="Full screen (F)">FULL</button></div>
+<script>
+/* ---------- helpers ---------- */
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>{t=clamp(t);return t*t*(3-2*t)},ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},TAU=Math.PI*2;
+
+/* ---------- Paris geometry (lon,lat → km around Notre-Dame), hand-simplified ---------- */
+const KM=(lon,lat)=>[(lon-2.3488)*73.2,(lat-48.8534)*111.2];
+const P=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(...KM(a[i],a[i+1]));return o};
+/* the 20 arrondissements, from Paris open data (opendata.paris.fr), simplified to ~12 m, in km */
+const ARR=[{"n":1,"p":[-1.522,1.837,-1.328,1.645,0.157,1.113,-0.09,0.439,-0.133,0.401,-0.212,0.213,-0.308,0.072,-0.435,0.163,-0.582,0.352,-0.824,0.555,-1.383,0.749,-2.042,1.074,-1.719,1.736,-1.731,1.785,-1.522,1.837]},{"n":2,"p":[0.199,1.226,0.157,1.113,-1.328,1.645,-1.522,1.837,-0.641,2.066,-0.067,1.924,0.4,1.771,0.199,1.226]},{"n":3,"p":[1.1,1.568,1.131,1.541,1.314,1.074,1.443,0.26,1.146,0.335,0.948,0.428,0.774,0.547,0.593,0.741,0.332,0.875,0.099,0.955,0.4,1.771,0.555,1.718,1.059,1.606,1.1,1.568]},{"n":4,"p":[1.443,0.26,1.489,-0.026,1.296,-0.67,1.144,-0.807,1.002,-0.642,0.759,-0.436,0.359,-0.242,0.091,-0.156,-0.136,-0.012,-0.308,0.072,-0.212,0.213,-0.133,0.401,-0.09,0.439,0.099,0.955,0.332,0.875,0.593,0.741,0.774,0.547,0.948,0.428,1.146,0.335,1.443,0.26]},{"n":5,"p":[1.144,-0.807,1.261,-0.942,1.182,-1.016,0.953,-1.494,0.223,-1.847,-0.132,-1.788,-0.663,-1.618,-0.884,-1.529,-0.879,-1.412,-0.842,-1.387,-0.308,0.072,-0.136,-0.012,0.091,-0.156,0.359,-0.242,0.759,-0.436,1.002,-0.642,1.144,-0.807]},{"n":6,"p":[-0.308,0.072,-0.842,-1.387,-0.879,-1.412,-0.884,-1.529,-2.093,-0.921,-2.359,-0.731,-2.155,-0.618,-1.582,-0.197,-1.492,-0.175,-1.427,-0.087,-1.315,0.2,-1.137,0.541,-1.197,0.568,-1.163,0.662,-0.824,0.555,-0.582,0.352,-0.435,0.163,-0.308,0.072]},{"n":7,"p":[-3.507,-0.247,-4.316,0.538,-3.997,0.903,-3.849,1.007,-3.724,1.066,-3.588,1.106,-3.456,1.12,-2.21,1.153,-1.661,0.898,-1.383,0.749,-1.163,0.662,-1.197,0.568,-1.137,0.541,-1.315,0.2,-1.427,-0.087,-1.492,-0.175,-1.582,-0.197,-2.155,-0.618,-2.567,-0.83,-2.802,-0.602,-3.035,-0.696,-3.507,-0.247]},{"n":8,"p":[-1.681,1.797,-1.731,1.785,-1.719,1.736,-2.042,1.074,-2.22,1.154,-3.456,1.12,-3.461,1.237,-3.58,1.326,-3.652,1.686,-3.753,1.949,-3.935,2.266,-3.707,2.744,-2.942,2.994,-2.353,3.106,-1.582,3.345,-1.607,2.472,-1.627,2.467,-1.592,2.261,-1.681,1.797]},{"n":9,"p":[-0.661,3.184,-0.135,3.338,0.052,3.372,0.078,3.028,0.036,2.852,0.023,2.677,-0.041,2.49,-0.065,2.293,-0.067,1.924,-0.641,2.066,-1.681,1.797,-1.592,2.261,-1.627,2.467,-1.607,2.472,-1.582,3.345,-1.512,3.37,-1.417,3.464,-1.197,3.386,-0.842,3.224,-0.661,3.184]},{"n":10,"p":[1.163,3.444,1.434,3.413,1.462,3.391,1.495,3.315,1.565,3.262,1.572,2.735,2.063,2.075,1.1,1.568,1.059,1.606,0.555,1.718,-0.067,1.924,-0.065,2.293,-0.041,2.49,0.023,2.677,0.036,2.852,0.078,3.028,0.052,3.372,0.755,3.45,1.163,3.444]},{"n":11,"p":[3.472,0.084,3.633,-0.228,3.694,-0.507,3.683,-0.59,3.449,-0.558,2.56,-0.354,2.197,-0.308,1.696,-0.112,1.578,-0.017,1.489,-0.026,1.314,1.074,1.131,1.541,1.1,1.568,2.063,2.075,2.136,1.968,2.509,1.532,2.537,1.451,2.818,1.077,2.984,0.573,3.182,0.477,3.341,0.353,3.472,0.084]},{"n":12,"p":[4.764,-2.205,4.991,-2.163,5.377,-1.969,5.33,-1.84,5.275,-1.532,5.18,-1.32,5.17,-1.214,5.203,-1.152,5.203,-1.109,5.366,-0.99,5.559,-1.293,6.21,-1.38,6.213,-1.357,6.47,-1.391,6.525,-0.982,6.713,-1.007,6.74,-0.911,6.727,-0.911,6.732,-0.832,7.154,-0.851,7.145,-0.942,7.999,-1.106,8.301,-1.206,8.438,-1.291,8.554,-1.408,8.826,-1.817,8.854,-1.887,8.837,-2.052,8.801,-2.147,8.754,-2.207,8.597,-2.337,8.518,-2.491,8.479,-2.674,8.477,-2.866,8.512,-2.876,8.523,-2.861,8.592,-2.899,8.532,-3.158,8.517,-3.159,8.524,-3.214,8.485,-3.35,8.325,-3.796,8.345,-3.822,8.04,-4.046,7.643,-4.02,7.381,-3.941,6.871,-3.941,6.661,-3.896,6.482,-3.912,6.491,-3.814,6.449,-3.782,6.321,-3.753,6.25,-3.794,6.259,-3.697,6.125,-3.556,6.155,-3.526,6.136,-3.503,6.104,-3.534,5.971,-3.394,5.995,-3.354,5.943,-3.326,5.811,-3.275,5.669,-3.246,5.224,-3.254,4.957,-3.179,4.688,-3.18,4.529,-3.149,4.38,-3.058,4.094,-2.754,3.93,-2.641,3.435,-2.854,3.334,-2.879,3.035,-3.077,2.791,-2.818,2.205,-2.102,1.778,-1.526,1.144,-0.807,1.296,-0.67,1.489,-0.026,1.572,-0.016,1.696,-0.112,2.197,-0.308,2.56,-0.354,3.449,-0.558,4.919,-0.755,4.737,-1.726,4.646,-2.096,4.569,-2.173,4.764,-2.205]},{"n":13,"p":[1.911,-1.711,2.07,-1.933,2.791,-2.818,3.035,-3.077,2.929,-3.157,2.395,-3.446,2.34,-3.525,1.069,-4.152,0.521,-4.162,0.264,-3.877,-0.138,-4.174,-0.32,-4.147,-0.315,-4.206,-0.353,-4.185,-0.344,-3.977,-0.305,-3.765,-0.36,-3.674,-0.448,-3.581,-0.518,-3.415,-0.539,-3.306,-0.52,-3.043,-0.561,-2.325,-0.493,-1.672,-0.132,-1.788,0.223,-1.847,0.953,-1.494,1.182,-1.016,1.261,-0.942,1.778,-1.526,1.911,-1.711]},{"n":14,"p":[-1.098,-1.422,-0.884,-1.529,-0.493,-1.672,-0.561,-2.325,-0.52,-3.043,-0.539,-3.306,-0.518,-3.415,-0.448,-3.581,-0.36,-3.674,-0.305,-3.765,-0.344,-3.977,-0.353,-4.185,-0.519,-4.121,-1.103,-4.074,-1.248,-4.043,-1.202,-3.912,-3.484,-3.141,-2.113,-1.432,-2.008,-1.515,-1.974,-1.471,-1.999,-1.378,-1.763,-1.088,-1.098,-1.422]},{"n":15,"p":[-3.622,-0.136,-3.035,-0.696,-2.802,-0.602,-2.567,-0.83,-2.359,-0.731,-2.17,-0.878,-1.763,-1.088,-1.999,-1.378,-1.974,-1.471,-2.008,-1.515,-2.113,-1.432,-3.484,-3.141,-4.141,-2.921,-4.793,-2.504,-5.107,-2.329,-5.365,-2.648,-5.567,-2.832,-5.927,-2.842,-5.942,-2.829,-5.964,-2.436,-5.765,-2.269,-5.925,-2.095,-5.966,-2.084,-6.284,-2.169,-5.35,-0.716,-5.098,-0.404,-4.443,0.303,-4.382,0.451,-4.316,0.538,-3.622,-0.136]},{"n":16,"p":[-5.456,2.776,-5.22,2.732,-5.051,2.808,-3.935,2.266,-3.753,1.949,-3.652,1.686,-3.58,1.326,-3.461,1.237,-3.456,1.12,-3.628,1.098,-3.838,1.013,-3.997,0.903,-4.174,0.71,-4.373,0.466,-4.443,0.303,-5.098,-0.404,-5.35,-0.716,-6.284,-2.169,-6.855,-2.068,-7.111,-1.612,-7.143,-1.168,-7.046,-0.87,-7.184,-0.864,-7.784,-0.63,-7.948,-0.414,-8.007,-0.369,-9.124,0.005,-9.111,0.283,-9.007,0.702,-8.895,1.019,-8.824,1.308,-8.541,1.796,-7.942,2.047,-7.719,2.304,-7.552,2.553,-6.879,2.3,-6.836,2.32,-6.617,2.969,-6.582,2.989,-5.456,2.776]},{"n":17,"p":[-3.926,2.286,-3.935,2.266,-5.051,2.808,-4.97,3.278,-4.622,3.689,-4.191,4.009,-3.934,4.055,-3.023,4.73,-2.674,4.93,-2.217,5.141,-2.08,5.266,-1.365,5.297,-1.699,3.792,-1.564,3.35,-2.353,3.106,-2.942,2.994,-3.707,2.744,-3.926,2.286]},{"n":18,"p":[1.245,3.574,1.163,3.444,0.755,3.45,0.052,3.372,-0.135,3.338,-0.658,3.183,-0.842,3.224,-1.197,3.386,-1.417,3.464,-1.512,3.37,-1.564,3.35,-1.699,3.792,-1.365,5.297,1.573,5.389,1.58,4.807,1.683,4.672,1.59,4.586,1.554,4.518,1.317,3.696,1.245,3.574]},{"n":19,"p":[2.974,5.317,3.068,5.29,3.42,4.989,3.585,4.582,3.689,3.873,3.69,3.56,3.756,3.382,3.857,3.249,4.087,3.094,4.432,2.987,4.541,2.783,3.936,2.514,3.67,2.455,3.406,2.43,3.145,2.454,2.999,2.439,2.91,2.378,2.779,2.357,2.644,2.263,2.327,2.181,2.063,2.075,1.572,2.735,1.565,3.262,1.495,3.315,1.462,3.391,1.434,3.413,1.163,3.444,1.317,3.696,1.554,4.518,1.59,4.586,1.683,4.672,1.58,4.807,1.566,5.368,1.573,5.389,2.608,5.422,2.974,5.317]},{"n":20,"p":[4.682,2.455,4.745,2.133,4.773,1.724,4.763,1.188,4.78,0.991,4.951,-0.513,4.919,-0.755,3.683,-0.59,3.694,-0.507,3.633,-0.228,3.341,0.353,3.182,0.477,2.985,0.571,2.818,1.077,2.537,1.451,2.509,1.532,2.136,1.968,2.063,2.075,2.327,2.181,2.644,2.263,2.779,2.357,2.91,2.378,2.999,2.439,3.145,2.454,3.406,2.43,3.67,2.455,3.936,2.514,4.541,2.783,4.663,2.556,4.682,2.455]}];
+const BOU=P([2.256,48.848,2.2685,48.862,2.276,48.8715,2.2786,48.878,2.262,48.88,2.247,48.877,2.239,48.868,2.234,48.856,2.242,48.847,2.25,48.844]);
+const VIN=P([2.412,48.847,2.406,48.835,2.415,48.829,2.44,48.824,2.465,48.827,2.47,48.838,2.456,48.845,2.435,48.8475]);
+const SEINE=[...P([2.43,48.815,2.415,48.818,2.404,48.821]),...[3.035, -3.077, 2.791, -2.818, 2.205, -2.102, 1.778, -1.526, 1.002, -0.642, 0.806, -0.469, 0.359, -0.242, 0.086, -0.153, -0.308, 0.072, -0.435, 0.163, -0.582, 0.352, -0.824, 0.555, -1.383, 0.749, -2.215, 1.154, -3.567, 1.11, -3.788, 1.038, -3.988, 0.911, -4.368, 0.474, -4.443, 0.303, -5.098, -0.404, -5.35, -0.716, -6.284, -2.169],...P([2.258,48.833,2.245,48.829,2.232,48.832,2.225,48.842,2.228,48.856,2.238,48.87,2.245,48.885,2.26,48.898])];
+const HOUSE=KM(2.379,48.865),HALL=KM(2.3522,48.8566);
+const inParis=(x,y)=>ARR.some(a=>pip(a.p,x,y))&&!pip(BOU,x,y)&&!pip(VIN,x,y);
+/* label point per district: area centroid, hand-set for the 12e and 16e so the Bois do not pull it out of the city */
+const LBL={12:KM(2.393,48.838),16:KM(2.272,48.859)};
+ARR.forEach(a=>{if(LBL[a.n]){a.c=LBL[a.n];return}let A=0,cx=0,cy=0;const p=a.p;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const f=p[j]*p[i+1]-p[i]*p[j+1];A+=f;cx+=(p[j]+p[i])*f;cy+=(p[j+1]+p[i+1])*f}a.c=[cx/(3*A),cy/(3*A)]});
+function pip(p,x,y){let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function seineD(x,y){let m=1e9;for(let i=0;i<SEINE.length-2;i+=2){const ax=SEINE[i],ay=SEINE[i+1],bx=SEINE[i+2],by=SEINE[i+3],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy))}return m}
+const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
+/* dot grid, bucketed by class (0 suburb · 1 Paris · 2 Bois), heat bin and suburb ring */
+const G=.2,BK={};
+for(let y=-8;y<=8.001;y+=G)for(let x=-14;x<=14.001;x+=G){
+ const sd=seineD(x,y);if(sd<.14)continue;
+ const cls=inParis(x,y)?1:(pip(BOU,x,y)||pip(VIN,x,y))?2:0;
+ let h=Math.exp(-Math.pow(Math.hypot(x-.8,(y-.7)*1.15)/6.2,2))+(hash(x,y)-.5)*.3;
+ if(sd<.7)h-=.2*(1-sd/.7);if(cls===2)h=0;if(cls===0)h*=.6;
+ const bin=clamp(Math.floor(h*6),0,5),ring=cls?0:Math.min(3,Math.floor(Math.max(0,Math.hypot(x,y*1.45)-7.5)/2.3)),k=cls+'_'+bin+'_'+ring;
+ (BK[k]||(BK[k]={cls,bin,a:cls===1?.95:cls===2?.85:.42*[1,.62,.34,.12][ring],p:[]})).p.push(x,y)}
+const BUCKETS=Object.values(BK);
+/* 1,400 cool spots, seeded, in 14 chunks that pop in one after another */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const COOL=[];{let n=0;const ch=[];while(n<1400){const x=-7.2+rnd()*14.4,y=-4.4+rnd()*10;if(inParis(x,y)&&seineD(x,y)>.15){ch.push(x,y);n++;if(ch.length===200){COOL.push(ch.splice(0))}}}}
+const HEAT=['#6e7896','#b39a6c','#e6a23c','#f2802e','#ef5a2f','#ff3b4f'],CALM='rgb(150,152,166)',GREEN='#4fbf86';
+
+/* ---------- camera ---------- */
+const POSES={
+ open:{x:1.4,y:.6,s:36,fx:1235,fy:470},
+ paris:{x:.4,y:.6,s:44,fx:1120,fy:450},
+ house:{x:HOUSE[0],y:HOUSE[1],s:1700,fx:357,fy:292},
+ center:{x:.4,y:.6,s:44,fx:800,fy:470},
+ hall:{x:HALL[0],y:HALL[1],s:60,fx:1270,fy:388}
+};
+const cv=document.getElementById('map'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+let W,H,K,OX,OY,DPR,cam={...POSES.open},fly=null;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;K=Math.min(W/1600,H/900);OX=(W-1600*K)/2;OY=(H-900*K)/2;stage.style.transform=`translate(${OX}px,${OY}px) scale(${K})`}
+addEventListener('resize',resize);resize();
+function flyTo(name){const to=POSES[name]||POSES.center,from={...cam};
+ if(['x','y','s','fx','fy'].every(k=>Math.abs(from[k]-to[k])<1e-3)){fly=null;return 0}
+ const lr=Math.abs(Math.log(to.s/from.s)),far=Math.hypot(from.x-to.x,from.y-to.y);
+ const dur=clamp(1000+lr*380+far*60,1000,2400);fly={from,to,t0:performance.now(),dur,lr};return dur}
+const MODES=['open','heat','cool','house','calm','hall'],mw={},mt={},since={};MODES.forEach(m=>{mw[m]=0;mt[m]=0;since[m]=0});
+function setMode(m){MODES.forEach(k=>{const v=k===m?1:0;if(v&&!mt[k])since[k]=performance.now();mt[k]=v})}
+
+/* ---------- drawing ---------- */
+let S,FX,FY,last=performance.now(),now=last;
+const PX=(x,y)=>[FX+(x-cam.x)*S,FY-(y-cam.y)*S];
+function dots(p,r){ctx.beginPath();for(let i=0;i<p.length;i+=2){const x=FX+(p[i]-cam.x)*S,y=FY-(p[i+1]-cam.y)*S;if(x<-9||y<-9||x>W+9||y>H+9)continue;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,TAU)}ctx.fill()}
+function line(p,closed){ctx.beginPath();for(let i=0;i<p.length;i+=2){const q=PX(p[i],p[i+1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}if(closed)ctx.closePath();ctx.stroke()}
+function rings(x,y,c,a,max,n=2,speed=2600){ctx.lineWidth=1.8*K;ctx.strokeStyle=c;for(let i=0;i<n;i++){const p=((now/speed)+i/n)%1;ctx.globalAlpha=a*(1-p)*.75;ctx.beginPath();ctx.arc(x,y,p*max,0,TAU);ctx.stroke()}}
+function pin(x,y,c,a){ctx.globalAlpha=a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,4*K,0,TAU);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2.2*K;ctx.beginPath();ctx.arc(x,y,9*K,0,TAU);ctx.stroke()}
+function label(x,y,t,c,a,size=15,align='center'){if(a<=.01)return;ctx.globalAlpha=a;ctx.font=`800 ${size*K}px Manrope,system-ui,sans-serif`;if('letterSpacing'in ctx)ctx.letterSpacing=(size*.14*K)+'px';ctx.textAlign=align;ctx.textBaseline='middle';const w=ctx.measureText(t).width,pad=7*K,x0=align==='left'?x-pad:align==='center'?x-w/2-pad:x-w-pad;ctx.fillStyle='rgba(9,11,22,.86)';ctx.fillRect(x0,y-size*K*.85,w+pad*2,size*K*1.7);ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function frame(t){now=t;const dt=Math.min(64,t-last);last=t;
+ if(fly){const u=clamp((t-fly.t0)/fly.dur),e=ease(u),f=fly.from,g=fly.to;
+  cam.s=Math.exp(mix(Math.log(f.s),Math.log(g.s),e));
+  const ex=fly.lr>1?(1/f.s-1/cam.s)/(1/f.s-1/g.s):e; // deep zooms: keep the target point steady on screen
+  cam.x=mix(f.x,g.x,ex);cam.y=mix(f.y,g.y,ex);cam.fx=mix(f.fx,g.fx,ex);cam.fy=mix(f.fy,g.fy,ex);if(u>=1){cam={...g};fly=null}}
+ const kf=1-Math.exp(-dt/380);MODES.forEach(m=>mw[m]+=(mt[m]-mw[m])*kf);
+ S=cam.s*K;FX=OX+cam.fx*K;FY=OY+cam.fy*K;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ const zf=1-sm((cam.s-150)/650); // dots dissolve on the deep zoom into the building
+ if(zf>.01){
+  const r=clamp(G*cam.s*.3,1,9)*K,hw=clamp(mw.heat+mw.open*.85+mw.house+mw.cool*.4+mw.hall*.25+mw.calm*.15);
+  for(const b of BUCKETS){const a=b.a*zf;
+   if(hw<.99){ctx.globalAlpha=a*(1-hw)*.55;ctx.fillStyle=CALM;dots(b.p,r)}
+   if(hw>.01){const pulse=b.bin>=4&&b.cls!==2?.8+.2*Math.sin(now/480+b.bin*1.7):1;ctx.globalAlpha=a*hw*pulse*(b.cls===1?1-.5*mw.cool:1);ctx.fillStyle=b.cls===2?GREEN:HEAT[b.bin];dots(b.p,r)}}
+  ctx.lineCap=ctx.lineJoin='round';
+  ctx.globalAlpha=.8*zf;ctx.strokeStyle='rgb(95,170,235)';ctx.lineWidth=Math.max(2*K,.17*S);line(SEINE);
+  // arrondissement borders and numbers
+  ctx.strokeStyle='#fff';ctx.globalAlpha=.07*zf;ctx.lineWidth=5*K;ARR.forEach(a=>line(a.p,true));
+  ctx.globalAlpha=(.42+.18*mw.calm)*zf;ctx.lineWidth=1.3*K;ARR.forEach(a=>line(a.p,true));
+  const na=zf*clamp((cam.s-24)/14)*(1-.45*mw.cool);if(na>.01){ctx.font=`800 ${clamp(cam.s/44,.7,1.6)*13*K}px Manrope,system-ui,sans-serif`;if('letterSpacing'in ctx)ctx.letterSpacing='0px';ctx.textAlign='center';ctx.textBaseline='middle';ARR.forEach(a=>{const q=PX(a.c[0],a.c[1]),t=a.n+(a.n===1?'er':'e');ctx.globalAlpha=na*.9;ctx.lineWidth=3.5*K;ctx.strokeStyle='rgba(9,11,22,.85)';ctx.strokeText(t,q[0],q[1]);ctx.fillStyle='#fff';ctx.fillText(t,q[0],q[1])})}
+ }
+ // cool spots
+ if(mw.cool>.01)COOL.forEach((c,i)=>{const ap=clamp((t-since.cool-500-i*230)/500)*mw.cool*zf;if(ap<=.01)return;const rr=clamp(cam.s/44,0,3)*K;
+  ctx.globalAlpha=ap*.22;ctx.fillStyle='#5fd4ff';dots(c,4.2*rr);ctx.globalAlpha=ap;ctx.fillStyle='#bff0ff';dots(c,1.7*rr)});
+ // labels
+ const lab=Math.max(mw.heat,mw.open*.0,mw.cool)*zf;
+ if(lab>.01){let q=PX(-7.6,-3.4);label(q[0],q[1],'BOIS DE BOULOGNE','#8fe0b5',lab*.95,12);q=PX(6.9,-3.9);label(q[0],q[1],'BOIS DE VINCENNES','#8fe0b5',lab*.95,12);q=PX(-5.3,-.9);label(q[0],q[1],'SEINE','#8cc8f5',lab*.9,12)}
+ {const q=PX(.4,6.4);label(q[0],q[1],'PARIS · URBAN HEAT ISLAND','#ffb547',mw.heat*zf,15);label(q[0],q[1],'1,400 COOL SPOTS','#9fe6ff',mw.cool*zf,15)}
+ if(mw.house>.01){const q=PX(...HOUSE),a=mw.house*zf;rings(q[0],q[1],'#ee2f4a',a,60*K);pin(q[0],q[1],'#ee2f4a',a);label(q[0]+16*K,q[1]-24*K,'A TOP-FLOOR FLAT','#fff',a*clamp(1.6-cam.s/150),13,'left')}
+ if(mw.hall>.01){const q=PX(...HALL);rings(q[0],q[1],'#ffb547',mw.hall,260*K,3,4200)}
+ ctx.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---------- the building ---------- */
+(function(){const X=[100,180,260,340,420],F=[528,446,364,282,200],M='M50 200L88 96H432L470 200Z';let s=`<svg viewBox="0 0 560 720">
+<defs><linearGradient id="zinc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8bb"/><stop offset="1" stop-color="#5f6c82"/></linearGradient>
+<linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b4f"/><stop offset="1" stop-color="#ff6a3d" stop-opacity=".55"/></linearGradient>
+<linearGradient id="cool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#5fd4ff" stop-opacity=".3"/></linearGradient>
+<pattern id="insul" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#e9eef4"/><path d="M0 16L16 0" stroke="#b9c6d6" stroke-width="2"/></pattern>
+<pattern id="louv" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="#5a7898"/><rect y="5" width="10" height="2" fill="#3b5371"/></pattern>
+<radialGradient id="hg"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+<radialGradient id="cg"><stop offset="0" stop-color="#5fd4ff" stop-opacity=".35"/><stop offset="1" stop-color="#5fd4ff" stop-opacity="0"/></radialGradient>
+<clipPath id="mans"><path d="${M}"/></clipPath></defs>
+<circle class="hglow" cx="270" cy="170" r="300" fill="url(#hg)"/><circle class="cglow" cx="270" cy="300" r="320" fill="url(#cg)"/>
+<g class="sun"><circle cx="505" cy="48" r="26" fill="#ffb547"/>`;
+for(let i=0;i<12;i++){const a=i*TAU/12;s+=`<path d="M${505+Math.cos(a)*34} ${48+Math.sin(a)*34}L${505+Math.cos(a)*46} ${48+Math.sin(a)*46}" stroke="#ffb547" stroke-width="4" stroke-linecap="round"/>`}
+s+=`</g><g class="waves" fill="none" stroke="#ff6a3d" stroke-width="3.5" stroke-linecap="round">`;
+[150,240,330].forEach((x,i)=>s+=`<path style="--i:${i}" d="M${x} 58q8 -10 16 0t16 0t16 0"/>`);
+s+=`</g><rect x="60" y="200" width="400" height="500" fill="#e6d9c2"/>`;
+F.forEach(y=>s+=`<rect x="56" y="${y+78}" width="408" height="5" fill="#c9b99c"/>`);
+F.forEach((y,f)=>X.forEach((x,i)=>{s+=`<rect x="${x-20}" y="${y+12}" width="40" height="56" rx="3" fill="#2b3550"/><path d="M${x} ${y+12}V${y+68}" stroke="#e6d9c2" stroke-width="2"/>`;if(f===4)s+=`<rect class="shut" style="--i:${i+3}" x="${x-22}" y="${y+11}" width="44" height="58" rx="2" fill="url(#louv)"/>`}));
+[1,4].forEach(f=>{const y=F[f]+64;let b='';for(let x=66;x<456;x+=9)b+=`M${x} ${y-16}V${y}`;s+=`<path d="${b}" stroke="#2b2f3f" stroke-width="2"/><rect x="62" y="${y}" width="396" height="5" fill="#2b2f3f"/><rect x="62" y="${y-18}" width="396" height="3" fill="#2b2f3f"/>`});
+s+=`<rect x="60" y="610" width="400" height="90" fill="#d6c6a8"/><rect x="80" y="630" width="120" height="62" fill="#34405c"/><rect x="320" y="630" width="120" height="62" fill="#34405c"/><path d="M234 700V648a26 26 0 0 1 52 0V700Z" fill="#283048"/>
+<path d="${M}" fill="url(#zinc)"/><path d="M88 96L120 72H400L432 96Z" fill="#8494aa"/><g clip-path="url(#mans)" stroke="rgba(255,255,255,.17)" stroke-width="2">`;
+for(let x=58;x<470;x+=16)s+=`<path d="M${x} 96V200"/>`;
+s+=`</g><path class="ins" d="${M}" fill="url(#insul)"/><path class="hotin" d="${M}" fill="url(#hot)"/><path class="coolin" d="${M}" fill="url(#cool)"/>`;
+[160,260,360].forEach((x,i)=>{s+=`<path d="M${x-30} 122L${x} 100L${x+30} 122Z" fill="#d3c5aa"/><rect x="${x-25}" y="120" width="50" height="64" fill="#d3c5aa"/><rect class="dwin" x="${x-17}" y="128" width="34" height="50"/>`;
+ if(x===360)s+=`<circle cx="360" cy="146" r="7" fill="#14101e"/><path d="M347 178q0-20 13-20t13 20Z" fill="#14101e"/>`;
+ s+=`<rect class="shut" style="--i:${i}" x="${x-19}" y="127" width="38" height="52" rx="2" fill="url(#louv)"/>`});
+[330,395].forEach(x=>s+=`<rect x="${x}" y="46" width="20" height="30" fill="#b4a58c"/><rect x="${x-3}" y="42" width="26" height="6" fill="#9c8e77"/>`);
+s+=`<g class="thermo"><rect x="16" y="92" width="18" height="104" rx="9" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.55)" stroke-width="2"/><rect class="tlev" x="21" y="100" width="8" height="92" rx="4"/><circle class="tbulb" cx="25" cy="200" r="13"/></g>
+<rect class="gapbox" x="42" y="88" width="436" height="118" rx="6" fill="rgba(238,47,74,.08)" stroke="#ee2f4a" stroke-width="4" stroke-dasharray="14 9"/>
+<g class="reflex"><path d="M402 96h146a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H412l-34 16 12-16h-2a8 8 0 0 1-8-8v-36a8 8 0 0 1 8-8z" fill="#5fd4ff"/><text x="470" y="129" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#06202b">☎ REFLEX call</text></g>
+<g class="stamp"><circle cx="260" cy="420" r="82" fill="rgba(9,11,22,.9)" stroke="#5fd4ff" stroke-width="6"/><circle cx="260" cy="420" r="70" fill="none" stroke="#5fd4ff" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="260" y="398" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="#fff">SUMMER</text><text x="260" y="424" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="#fff">COMFORT</text><text x="260" y="456" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="24" fill="#5fd4ff">STANDARD ✓</text></g></svg>`;
+document.getElementById('house').innerHTML=s})();
+const house=document.getElementById('house');
+
+/* ---------- deck ---------- */
+const slides=[...document.querySelectorAll('.slide')],dotsEl=document.getElementById('dots'),countEl=document.getElementById('count'),bar=document.getElementById('bar');
+let cur=-1,at=0,timerOn=false,t0=0,pending=0;
+const stepsOf=s=>+(s.dataset.steps||0);
+const A=(s,k,i)=>{for(;i>0;i--){const v=s.dataset[k+i];if(v!=null)return v}return s.dataset[k]};
+slides.forEach((s,i)=>{let d=0;s.querySelectorAll('.rv').forEach(el=>{if(el.dataset.d!=null)d=+el.dataset.d;el.style.setProperty('--d',d);d+=1.6});
+ s.querySelectorAll('[data-s]').forEach(c=>c.querySelectorAll('.st').forEach((e,j)=>e.style.setProperty('--i',j)));
+ const b=document.createElement('button');b.title=`${i+1} · ${s.dataset.name}`;b.setAttribute('aria-label',b.title);b.onclick=e=>{e.stopPropagation();go(i)};dotsEl.append(b)});
+function countUp(s){s.querySelectorAll('[data-count]').forEach((el,i)=>{const end=+el.dataset.count,start=+(el.dataset.from||0),dec=+(el.dataset.dec||0),dur=+(el.dataset.dur||1400),delay=+(el.dataset.delay||350+i*200),tok=el._tok=Symbol(),fmt=v=>v.toFixed(dec);el.textContent=fmt(start);const b=performance.now()+delay;(function step(n){if(el._tok!==tok)return;const p=clamp((n-b)/dur);el.textContent=fmt(start+(end-start)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now())})}
+function play(s){s.classList.remove('play');void s.offsetWidth;s.classList.add('play');countUp(s)}
+function applyStep(s){s.dataset.at=at;
+ s.querySelectorAll('[data-s]').forEach(el=>{const v=el.dataset.s;el.classList.toggle('on',v.endsWith('+')?at>=parseInt(v):v.split(',').map(Number).includes(at))});
+ s.querySelectorAll('[data-k]').forEach(el=>{const k=+el.dataset.k;el.classList.toggle('act',k===at);el.classList.toggle('done',k<at)})}
+function view(s){const dur=flyTo(A(s,'cam',at));setMode(A(s,'map',at)||'');cv.style.opacity=A(s,'dim',at)||.5;house.className=A(s,'house',at)||'';return dur}
+function sync(){[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===cur));const n=stepsOf(slides[cur]);countEl.textContent=`${cur+1} / ${slides.length}`+(n?` · ${at}/${n}`:'');
+ const tot=slides.reduce((a,s)=>a+1+stepsOf(s),0),pos=slides.slice(0,cur).reduce((a,s)=>a+1+stepsOf(s),0)+1+at;bar.style.width=(pos/tot*100)+'%';showNotes()}
+function go(n,instant,last){if(n<0||n>=slides.length||n===cur)return;const old=slides[cur],nx=slides[n];cur=n;at=last?stepsOf(nx):0;
+ slides.forEach(s=>{if(s!==nx)s.classList.remove('active','play')});
+ applyStep(nx);const dur=view(nx);
+ clearTimeout(pending);const show=()=>{nx.classList.add('active');play(nx)};
+ history.replaceState(null,'','#'+(n+1));if(instant||!old)show();else pending=setTimeout(show,dur?Math.min(dur*.62,1250):260);sync()}
+function step(d){const s=slides[cur],n=stepsOf(s);
+ if(d>0&&at<n||d<0&&at>0){at+=d;applyStep(s);view(s);sync();return}
+ go(cur+d,false,d<0)}
+const timer=document.getElementById('timer'),LIMIT=+(document.body.dataset.limit||300),notesEl=document.getElementById('notes');
+function showNotes(){const s=slides[cur],n=s.querySelector('.notes');notesEl.innerHTML=`<b>${cur+1} · ${s.dataset.name}${s.dataset.time?' · about '+s.dataset.time+' s':''}</b>`+(n?n.innerHTML:'')}
+function toggleTimer(){timerOn=!timerOn;timer.style.display=timerOn?'block':'none';t0=performance.now()}
+setInterval(()=>{if(!timerOn)return;const s=Math.floor((performance.now()-t0)/1000);timer.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');timer.classList.toggle('over',s>LIMIT)},250);
+document.getElementById('tbtn').onclick=e=>{e.stopPropagation();toggleTimer()};
+document.getElementById('nbtn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('notes-on')};
+const fsT=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+document.getElementById('fs').onclick=e=>{e.stopPropagation();fsT()};
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+ if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();if(!e.repeat)step(e.shiftKey?-1:1)}
+ else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();if(!e.repeat)step(-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+ else if(k==='f'||k==='F')fsT();else if(k==='t'||k==='T')toggleTimer();else if(k==='n'||k==='N')document.body.classList.toggle('notes-on');else if(k==='r'||k==='R'){at=0;applyStep(slides[cur]);view(slides[cur]);play(slides[cur]);sync()}});
+document.addEventListener('click',e=>{if(e.target.closest('#nav,#notes,a,button'))return;step(e.clientX<innerWidth*.25?-1:1)});
+let navT;addEventListener('mousemove',()=>{document.body.classList.add('nav-on');clearTimeout(navT);navT=setTimeout(()=>document.body.classList.remove('nav-on'),2200)});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+cam={...(POSES[slides[start].dataset.cam]||POSES.open)};go(start,true);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1)});
+</script>
+</body>
+</html>
