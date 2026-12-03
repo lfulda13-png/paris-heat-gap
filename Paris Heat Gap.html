@@ -10,10 +10,10 @@
   HOW TO EDIT
   · Slides are the <section class="slide"> blocks. data-steps="2" = two extra clicks on that slide.
     data-s="0" shows on step 0 only, data-s="1" on step 1 … ; data-k="1" marks the road stage that opens on step 1.
-  · <aside class="notes"> = speaker notes (press N). data-time = planned seconds.
+  · data-time = planned seconds.
   · data-cam / data-map / data-dim = map camera, map mode, map brightness (poses in the script at the bottom).
     data-house / data-house1 … = state of the building (off · big · side, plus gap · f1 · f2 · f3).
-  KEYS  → / Space next · ← back · N notes · T timer (red after 5:00, change data-limit on <body>) · F full screen · R replay slide
+  KEYS  → / Space next · ← back · T timer (red after 5:00, change data-limit on <body>) · F full screen · R replay slide
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-grad
 #stage{position:fixed;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;z-index:2}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s .38s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .55s ease}
-.notes{display:none}
 .scr{position:absolute;inset:-500px;pointer-events:none}
 .scr.l{background:linear-gradient(90deg,rgba(9,11,22,.95) 0,rgba(9,11,22,.95) 1060px,rgba(9,11,22,.55) 1260px,rgba(9,11,22,0) 1440px)}
 .scr.f{background:rgba(9,11,22,.62)}
@@ -100,6 +99,7 @@ h1,h2,h3,h4,p,figure{margin:0}
 .big137{display:flex;flex-direction:column;gap:10px}
 .big137 b{font-size:190px;line-height:1;font-weight:800;letter-spacing:-.065em;color:#fff;font-variant-numeric:tabular-nums}
 .big137>span{font-size:32px;font-weight:700;color:var(--soft);padding-left:10px;line-height:1.25}
+.big137 em{display:block;font-style:normal;font-size:24px;font-weight:600;color:var(--soft);margin-top:6px}
 .big137 i{display:block;font-style:normal;font-size:15px;color:var(--grey-t);font-weight:500;margin-top:4px}
 .g0 .lead{margin:22px 0 30px}
 .cover{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -124,6 +124,10 @@ h1,h2,h3,h4,p,figure{margin:0}
 .pig .ax.y{left:-44px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap}
 .pig .ax.x{left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap}
 .pig .ax::after{content:" →"}
+.pig .key{position:absolute;right:0;bottom:-40px;display:flex;gap:24px;font-size:16px;font-weight:700;color:var(--grey-t)}
+.pig .key span{display:flex;align-items:center;gap:9px}
+.pig .key i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}
+.pig .key i.p{background:var(--green);color:#06210f}.pig .key i.m{background:var(--red-t);color:#fff}
 .q{border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:18px 22px;display:flex;flex-direction:column;gap:12px}
 .q h4{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .q h4 small{color:var(--grey-t);font-weight:600;letter-spacing:.06em;text-transform:none;font-size:15px;margin-left:6px}
@@ -133,10 +137,6 @@ h1,h2,h3,h4,p,figure{margin:0}
 .ch i{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
 .ch i.p{background:var(--green);color:#06210f}.ch i.m{background:var(--red-t);color:#fff}.ch i.n{background:rgba(184,176,168,.3);color:#fff}
 .ch em{font-style:normal;color:var(--grey-t);font-weight:600}
-.voice{position:absolute;left:150px;top:250px;width:790px;height:270px;pointer-events:none}
-.voice path{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:9 8;stroke-dashoffset:0;opacity:0}
-.play .voice path{animation:fade .5s 2.4s forwards,flow 1.2s linear infinite}
-.voice polygon{fill:var(--amber);opacity:0}.play .voice polygon{animation:fade .5s 2.6s forwards}
 @keyframes flow{to{stroke-dashoffset:-34}}
 .right4{position:absolute;left:1000px;top:250px;width:500px}
 .imb,.opts{position:absolute;left:0;top:0;width:500px}
@@ -159,26 +159,32 @@ h1,h2,h3,h4,p,figure{margin:0}
 .opt.yes span{color:var(--soft)}
 
 /* ---------- 5 road ---------- */
-.road{position:absolute;left:110px;top:236px;width:1040px;height:570px;display:flex;gap:16px}
+.road{position:absolute;left:110px;top:236px;width:1050px;height:570px;display:flex;gap:12px}
 .stg{flex:1 1 0;min-width:0;position:relative;overflow:hidden;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--c);padding:22px 24px;transition:flex-grow .9s cubic-bezier(.7,0,.2,1),opacity .5s ease,border-color .5s,background .5s}
-.stg small{display:block;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-t);white-space:nowrap}
-.stg>b{display:block;font-family:var(--serif);font-weight:600;font-size:46px;letter-spacing:-.015em;margin:4px 0 0;white-space:nowrap}
-.stg .one{position:absolute;left:24px;top:136px;width:285px;font-size:24px;line-height:1.36;color:var(--soft);font-weight:500;transition:opacity .35s}
-.stg .more{position:absolute;left:24px;top:128px;width:560px;opacity:0;transition:opacity .35s}
+.stg small{display:block;transition:font-size .9s cubic-bezier(.7,0,.2,1);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-t);white-space:nowrap}
+.stg>b{display:block;transition:font-size .9s cubic-bezier(.7,0,.2,1);font-family:var(--serif);font-weight:600;font-size:46px;letter-spacing:-.015em;margin:4px 0 0;white-space:nowrap}
+.stg .one{position:absolute;left:24px;top:136px;width:205px;font-size:24px;line-height:1.36;color:var(--soft);font-weight:500;transition:opacity .35s}
+.stg .more{position:absolute;left:24px;top:128px;width:505px;opacity:0;transition:opacity .35s}
 .stg .more ul{margin:0;padding:0}
-.stg .more li{font-size:28px;line-height:1.25;font-weight:600;padding:12px 0 12px 32px;position:relative;list-style:none;color:var(--soft)}
+.stg .more li{font-size:25px;line-height:1.25;font-weight:600;padding:12px 0 12px 32px;position:relative;list-style:none;color:var(--soft)}
 .stg .more li b{color:#fff;font-weight:800}
-.stg .more li::before{content:"";position:absolute;left:0;top:23px;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.stg .more li::before{content:"";position:absolute;left:0;top:21px;width:13px;height:13px;border-radius:50%;background:var(--c)}
 .stg .more li em{display:block;font-style:normal;font-size:18px;color:var(--grey-t);font-weight:600;margin-top:3px}
+.stg .trade+.trade{margin-top:10px}
 .stg .trade{margin-top:16px;font-size:20px;font-weight:700;color:var(--soft);border:1.5px dashed rgba(200,190,180,.5);border-radius:10px;padding:9px 12px}
 .stg .by{position:absolute;left:24px;bottom:22px;display:flex;gap:8px;align-items:center;white-space:nowrap}
 .stg .by span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-t);margin-right:4px}
 .stg .by i{font-style:normal;font-size:15px;font-weight:800;border:1.5px solid var(--c);color:#fff;border-radius:8px;padding:5px 9px}
-.stg.act{flex-grow:3.4;border-color:var(--c);background:rgba(28,26,52,.96)}
+.stg.act{flex-grow:5;border-color:var(--c);background:rgba(28,26,52,.96)}
 .stg.act .more{opacity:1;transition-delay:.55s}
 .slide:not([data-at="0"]) .stg .one{opacity:0}
 .slide:not([data-at="0"]) .stg:not(.act){opacity:.55}
 .slide:not([data-at="0"]) .stg:not(.act) .by span{display:none}
+.slide:not([data-at="0"]) .stg:not(.act)>b{font-size:32px}
+.slide:not([data-at="0"]) .stg:not(.act) small{font-size:12px}
+.stg .cyc{position:absolute;left:20px;bottom:16px;width:54px;height:54px}
+.stg .cyc>g{transform-origin:24px 24px;animation:spin 7s linear infinite}
+.stg .cyc path{fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- 6 context ---------- */
 .streams{position:absolute;left:110px;top:250px;width:905px;display:grid;gap:8px}
@@ -246,11 +252,6 @@ body.nav-on #nav,#nav:hover{opacity:1}
 #timer{position:fixed;right:18px;top:14px;font:800 20px var(--font);font-variant-numeric:tabular-nums;color:var(--amber);background:rgba(9,11,22,.8);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:none;z-index:10}
 #timer.over{color:#fff;background:var(--red)}
 #bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--cool),var(--amber),var(--red-t));width:0;transition:width .5s ease;z-index:10}
-#notes{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);width:min(980px,92vw);max-height:44vh;overflow:auto;background:rgba(9,11,22,.96);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:14px 20px 16px;font:500 17px/1.5 var(--font);color:var(--soft);display:none;z-index:11}
-body.notes-on #notes{display:block}
-#notes>b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
-#notes p{margin:0 0 8px}
-#notes em{color:var(--grey-t)}
 </style>
 </head>
 <body data-limit="300">
@@ -262,14 +263,12 @@ body.notes-on #notes{display:block}
  <div class="scr l"></div>
  <div class="logoplate rv"><img src="assets/hertie-school-logo.png" alt="Hertie School"></div>
  <div class="opener">
-  <div class="kick rv" data-d="2">Policy memo · to the Mayor of Paris</div>
+  <div class="kick rv" data-d="2">Policy memo · to Jacques Baudrier, Deputy Mayor for Housing</div>
   <h1 class="ttl rv">Closing the<br>Housing Gap</h1>
   <p class="tsub rv">in Paris’ heat crisis</p>
   <div class="trule"></div>
   <div class="tmeta rv" data-d="9"><span>Policy Process</span><span>Hertie School</span><span>November 2026</span></div>
  </div>
- <aside class="notes"><p>Our memo to the Mayor of Paris: closing the housing gap in Paris’ heat crisis.</p>
-<p>In one sentence: Paris protects people in public space and in emergencies, but its heat policy barely reaches inside homes. We propose a sequenced mix to close that gap.</p></aside>
 </section>
 
 <!-- 2 · Problem, then what already exists -->
@@ -296,23 +295,18 @@ body.notes-on #notes{display:block}
  </div>
  <div class="src" data-s="0">Masselot et al. (2023) · Apur (2026) · Institut Paris Région in Futura (2023) · Ville de Paris (2021) · L’info durable (2023). Green space excludes the Bois de Boulogne and Bois de Vincennes.</div>
  <div class="src" data-s="1">Reporterre (2023) · Ville de Paris (2024, 2025, 2026a) · L’info durable (2023) · Apur (2026). Map: cool spots placed for illustration.</div>
- <aside class="notes"><p><em>Overview.</em> Paris has the highest heat mortality risk of 854 European cities. In 2026, excess deaths were 58% above the 2023–25 average. Why? Sealed soil turns the city into a heat island, and the zinc roofs from Haussmann’s renovation absorb heat. And without the two Bois, each Parisian has 3.1 square metres of green space. The WHO benchmark is 10.</p>
-<p><em>Click 1.</em> Paris is not inactive. “Paris à 50°C” made 85 recommendations, many now in the 2024–2030 climate plan: 1,400 cool spots, misting fountains, greened schoolyards, and the REFLEX alert system. These help reduce excess deaths. But they all work in public space or during emergencies. They stop at the front door.</p>
-<p><em>Backup: the map is a stylised heat illustration, not measured temperatures; the cool-spot dots are placed for illustration.</em></p></aside>
 </section>
 
 <!-- 3 · Zoom into a building: the gap -->
 <section class="slide" data-name="The gap" data-time="45" data-cam="house" data-map="house" data-dim="1" data-house="big">
  <div class="gpanel">
   <div class="eyebrow red bar rv" data-d="12">Zoom in · a Haussmann building</div>
-  <h2 class="h2 rv">The main problem is flats under zinc roofs</h2>
+  <h2 class="h2 rv">The main problem is inside the home</h2>
   <div class="g0" data-s="0">
-   <div class="big137 st"><b>+<span data-count="137" data-delay="2300">0</span>%</b><span>deaths at home in 2026<i>Apur, 2026</i></span></div>
+   <div class="big137 st"><b>+<span data-count="137" data-delay="2300">0</span>%</b><span>deaths at home in 2026<em>compared to the 2023–2025 baseline</em><i>Apur, 2026</i></span></div>
   </div>
  </div>
  <div class="src">Apur (2026) · Pretto (2026) · Euronews (2023)</div>
- <aside class="notes"><p><em>Overview.</em> So let’s zoom into one building. The main problem is the flats under zinc roofs: top-floor flats and small studios heat up most, and deaths at home rose by 137% in 2026. Public space is covered; inside homes, instruments are weak or missing.</p>
-<p><em>Q&amp;A backup, the gap by NATO type:</em> <em> Nodality: the DPE summer comfort indicator is a three-level rating outside the energy label that few people notice. Authority: the decent-housing criteria (Décret 2002-120) have no summer temperature threshold, so the rating has no legal consequence. Treasure: MaPrimeRénov’ funds shutters only within deep renovations and, since September 2026, no longer funds roof insulation alone; Éco-Rénovons Paris+ requires a 15% energy gain. Organisation: REFLEX is voluntary and limited to people over 60 or with disabilities.</em></p></aside>
 </section>
 
 <!-- 4 · Stakeholders and option review -->
@@ -335,8 +329,8 @@ body.notes-on #notes{display:block}
   <div class="q"><h4>Context setters<small>low interest · high power</small></h4>
    <div class="ch"><i class="n">·</i>National government</div>
    <div class="ch"><i class="n">·</i>Heritage architects (ABF)</div></div>
+  <div class="key"><span><i class="p">+</i>In favour</span><span><i class="m">−</i>Against</span></div>
  </div>
- <svg class="voice" viewBox="0 0 790 270"><path d="M300 34Q395 -6 470 34"/><polygon points="470,34 456,22 452,40"/></svg>
  <div class="right4">
   <div class="imb" data-s="0">
    <h3 class="st">The central challenge</h3>
@@ -344,12 +338,10 @@ body.notes-on #notes{display:block}
   </div>
  </div>
  <div class="src" data-s="0">Power–interest grid: own illustration based on Hassel &amp; Wegrich (2022)</div>
- <aside class="notes"><p><em>Overview.</em> Who can close this gap? The players, with power and interest: the Mayor and Council, backed by the city departments and the Paris Climate Agency. Property owners also have power, but their interest runs against stricter standards. The context setters: the national government sets housing standards, and heritage architects can restrict changes. And the subjects, heat-exposed residents, have the biggest interest but the least power. NGOs, tenant groups and social services must carry their voice. So we need treasure, regulation and outreach together.</p>
-<p><em>Q&amp;A backup, options we rejected: we reviewed two quick fixes and rejected them. Subsidising air conditioning brings fast relief, but releases waste heat into the street, raises night temperatures and raises bills for low-income tenants. An immediate ban on renting overheated flats would protect tenants quickly, but without a reliable indicator and funding, landlords may withdraw flats from an already tight market. That is why we choose a sequenced mix, with authority only at the end.</em></p></aside>
 </section>
 
 <!-- 5 · Recommendation -->
-<section class="slide" data-name="Recommendation" data-time="75" data-cam="center" data-map="calm" data-dim=".14" data-steps="3" data-house="side" data-house1="side f1" data-house2="side f1 f2" data-house3="side f1 f2 f3">
+<section class="slide" data-name="Recommendation" data-time="75" data-cam="center" data-map="calm" data-dim=".14" data-steps="4" data-house="side" data-house1="side f1" data-house2="side f1 f2" data-house4="side f1 f2 f3">
  <div class="scr f"></div>
  <div class="pad">
   <div class="eyebrow amber bar rv">Policy recommendation</div>
@@ -371,22 +363,29 @@ body.notes-on #notes{display:block}
     <li><b>Grants for shading and roof insulation</b></li>
     <li><b>Help for co-owners, faster heritage approvals</b></li>
    </ul>
-   <div class="trade">Trade-offs: public money vs. protection · heritage vs. heat</div></div>
+   <div class="trade">Trade-offs: public money vs. protection · heritage vs. heat</div>
+   <div class="trade">Benchmarks: Vienna · New York City</div></div>
    <div class="by"><span>NATO</span><i>N</i><i>T</i><i>O</i></div></div>
-  <div class="stg" data-k="3" style="--c:var(--red-s)"><small>Long term</small><b>Require</b>
+  <div class="stg" data-k="3" style="--c:var(--soft)"><small>Feedback loop</small><b>Review</b>
+   <p class="one">Track KPIs and adjust the mix.</p>
+   <div class="more"><ul>
+    <li><b>Heat deaths at home</b></li>
+    <li><b>Summer comfort indicator review</b></li>
+    <li><b>Flats retrofitted</b></li>
+    <li><b>Cost per retrofitted flat</b></li>
+    <li><b>Rents and housing availability</b></li>
+   </ul></div>
+   <svg class="cyc" viewBox="0 0 48 48" aria-hidden="true"><g><g><path d="M8.2 21.2A16 16 0 0 1 37.9 16"/><path d="M38.9 10.1L37.9 16 32.2 14"/></g><g transform="rotate(180 24 24)"><path d="M8.2 21.2A16 16 0 0 1 37.9 16"/><path d="M38.9 10.1L37.9 16 32.2 14"/></g></g></svg></div>
+  <div class="stg" data-k="4" style="--c:var(--red-s)"><small>Long term</small><b>Require</b>
    <p class="one">An enforceable summer comfort standard.</p>
    <div class="more"><ul>
     <li><b>Minimum summer comfort standard</b></li>
     <li><b>Part of the decent-housing criteria</b></li>
-    <li><b>Precedent: Tempe, Arizona</b></li>
-   </ul></div>
+   </ul>
+   <div class="trade">Benchmark: Tempe, Arizona</div></div>
    <div class="by"><span>NATO</span><i>A</i></div></div>
  </div>
  <div class="src">Stadt Wien (n.d.) · NYC CoolRoofs · City of Tempe (n.d.) · Décret n° 2002-120</div>
- <aside class="notes"><p><em>Overview.</em> Our recommendation follows three steps: relieve, retrofit, require. Relief first, rules last.</p>
-<p><em>Click 1. Short term.</em> Protect residents now, building on what exists: expand REFLEX with home visits, cooling help and access to cooled spaces, and push information through local news, radio, metro screens and phone alerts. At the same time we lay the groundwork: redesign the summer comfort indicator to include building location, roof type and future climate.</p>
-<p><em>Click 2. Medium term.</em> Remove the barriers. Information: the improved indicator becomes mandatory in every listing. Money: standalone Éco-Rénovons Paris+ grants for shading, roof insulation and ventilation, most exposed flats first, as in Vienna. Capacity: advice for co-owner decisions and heritage-friendly design, like New York’s CoolRoofs, and faster approvals. The trade-offs: public money versus protection, and heritage versus heat.</p>
-<p><em>Click 3. Long term.</em> Only now, authority: a minimum summer comfort standard added to the decent-housing criteria, so the enforcement framework already exists. Tempe in Arizona shows this is not unprecedented.</p></aside>
 </section>
 
 <!-- 6 · Political and institutional context -->
@@ -409,16 +408,13 @@ body.notes-on #notes{display:block}
  <div class="win rv" data-d="8"><b>Window of<br>opportunity</b><span>Kingdon, 1984</span></div>
  <div class="hdv rv" data-d="9">HÔTEL DE VILLE</div>
  <div class="src">Kingdon (1984) · Maire-info (2026a, 2026b) · L’info durable (2026) · Assemblée nationale (2025) · L’Essentiel de l’Éco (2025) · Ville de Paris (2026b)</div>
- <aside class="notes"><p><em>Overview.</em> Why now? In Kingdon’s terms, three streams meet. Problem: the June 2026 heatwave put deaths in overheated homes back on the national agenda. Politics: Mayor Emmanuel Grégoire, elected in March 2026, campaigned on a “plan volets” for social housing and on adapting zinc roofs. Policy: as an MP, he co-signed bill 1735, which would add a summer comfort rating to listings and make heritage opinions on shading non-binding. The window is open.</p>
-<p><em>Say, without a slide:</em> But three constraints remain. Competences: decent-housing criteria and the DPE are national, so the city can only lobby for our long-term standard. Money: the MaPrimeRénov’ budget line fell from 2.67 to 1.92 billion euros, and city debt nears 10 billion. And co-ownership: 75% of Parisian homes are co-owned, so roof and façade works need a general-assembly vote. <em>If asked, our answers: start with what the city controls and push bill 1735; target the most exposed flats first; advise and support co-owner votes.</em></p></aside>
 </section>
 
 <div id="house" aria-hidden="true"></div>
 </div>
 <div id="bar"></div>
 <div id="timer">0:00</div>
-<div id="notes"></div>
-<div id="nav"><div id="dots"></div><span class="t" id="count"></span><button class="t" id="nbtn" title="Speaker notes (N)">NOTES</button><button class="t" id="tbtn" title="Timer (T)">TIMER</button><button class="t" id="fs" title="Full screen (F)">FULL</button></div>
+<div id="nav"><div id="dots"></div><span class="t" id="count"></span><button class="t" id="tbtn" title="Timer (T)">TIMER</button><button class="t" id="fs" title="Full screen (F)">FULL</button></div>
 <script>
 /* ---------- helpers ---------- */
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>{t=clamp(t);return t*t*(3-2*t)},ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},TAU=Math.PI*2;
@@ -563,8 +559,8 @@ function applyStep(s){s.dataset.at=at;
  s.querySelectorAll('[data-s]').forEach(el=>{const v=el.dataset.s;el.classList.toggle('on',v.endsWith('+')?at>=parseInt(v):v.split(',').map(Number).includes(at))});
  s.querySelectorAll('[data-k]').forEach(el=>{const k=+el.dataset.k;el.classList.toggle('act',k===at);el.classList.toggle('done',k<at)})}
 function view(s){const dur=flyTo(A(s,'cam',at));setMode(A(s,'map',at)||'');cv.style.opacity=A(s,'dim',at)||.5;house.className=A(s,'house',at)||'';return dur}
-function sync(){[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===cur));const n=stepsOf(slides[cur]);countEl.textContent=`${cur+1} / ${slides.length}`+(n?` · ${at}/${n}`:'');
- const tot=slides.reduce((a,s)=>a+1+stepsOf(s),0),pos=slides.slice(0,cur).reduce((a,s)=>a+1+stepsOf(s),0)+1+at;bar.style.width=(pos/tot*100)+'%';showNotes()}
+function sync(){[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===cur));countEl.textContent=`${cur+1} / ${slides.length}`;
+ const tot=slides.reduce((a,s)=>a+1+stepsOf(s),0),pos=slides.slice(0,cur).reduce((a,s)=>a+1+stepsOf(s),0)+1+at;bar.style.width=(pos/tot*100)+'%'}
 function go(n,instant,last){if(n<0||n>=slides.length||n===cur)return;const old=slides[cur],nx=slides[n];cur=n;at=last?stepsOf(nx):0;
  slides.forEach(s=>{if(s!==nx)s.classList.remove('active','play')});
  applyStep(nx);const dur=view(nx);
@@ -573,20 +569,18 @@ function go(n,instant,last){if(n<0||n>=slides.length||n===cur)return;const old=s
 function step(d){const s=slides[cur],n=stepsOf(s);
  if(d>0&&at<n||d<0&&at>0){at+=d;applyStep(s);view(s);sync();return}
  go(cur+d,false,d<0)}
-const timer=document.getElementById('timer'),LIMIT=+(document.body.dataset.limit||300),notesEl=document.getElementById('notes');
-function showNotes(){const s=slides[cur],n=s.querySelector('.notes');notesEl.innerHTML=`<b>${cur+1} · ${s.dataset.name}${s.dataset.time?' · about '+s.dataset.time+' s':''}</b>`+(n?n.innerHTML:'')}
+const timer=document.getElementById('timer'),LIMIT=+(document.body.dataset.limit||300);
 function toggleTimer(){timerOn=!timerOn;timer.style.display=timerOn?'block':'none';t0=performance.now()}
 setInterval(()=>{if(!timerOn)return;const s=Math.floor((performance.now()-t0)/1000);timer.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');timer.classList.toggle('over',s>LIMIT)},250);
 document.getElementById('tbtn').onclick=e=>{e.stopPropagation();toggleTimer()};
-document.getElementById('nbtn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('notes-on')};
 const fsT=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
 document.getElementById('fs').onclick=e=>{e.stopPropagation();fsT()};
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();if(!e.repeat)step(e.shiftKey?-1:1)}
  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();if(!e.repeat)step(-1)}
  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
- else if(k==='f'||k==='F')fsT();else if(k==='t'||k==='T')toggleTimer();else if(k==='n'||k==='N')document.body.classList.toggle('notes-on');else if(k==='r'||k==='R'){at=0;applyStep(slides[cur]);view(slides[cur]);play(slides[cur]);sync()}});
-document.addEventListener('click',e=>{if(e.target.closest('#nav,#notes,a,button'))return;step(e.clientX<innerWidth*.25?-1:1)});
+ else if(k==='f'||k==='F')fsT();else if(k==='t'||k==='T')toggleTimer();else if(k==='r'||k==='R'){at=0;applyStep(slides[cur]);view(slides[cur]);play(slides[cur]);sync()}});
+document.addEventListener('click',e=>{if(e.target.closest('#nav,a,button'))return;step(e.clientX<innerWidth*.25?-1:1)});
 let navT;addEventListener('mousemove',()=>{document.body.classList.add('nav-on');clearTimeout(navT);navT=setTimeout(()=>document.body.classList.remove('nav-on'),2200)});
 const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
 cam={...(POSES[slides[start].dataset.cam]||POSES.open)};go(start,true);
